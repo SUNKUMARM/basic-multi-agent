@@ -10,9 +10,9 @@ from requests import Response
 from langgraph.graph import StateGraph, START, END
 from langchain_groq import ChatGroq
 from langgraph.checkpoint.postgres import PostgresSaver
-from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, AnyMessage
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from tools.tavily_tool import tavily_serch
-from tools.fight_tool import get_best_airport_for_country, search_flights
+from tools.fight_tool import search_flights
 from schema import TravelAgentState
 
 
@@ -43,7 +43,7 @@ if not GROQ_API_KEY:
 
 
 llm = ChatGroq(
-    model="openai/gpt-oss-20b",
+    model="openai/gpt-oss-120b",
     api_key=GROQ_API_KEY,
 )
 
